@@ -113,11 +113,23 @@ body { width: 1024px; height: 1536px; }
   box-shadow: 0 0 26px rgba(255, 200, 90, .35), 0 8px 24px rgba(0, 0, 0, .6);
 }
 .logo .disk {
+  position: relative;
   width: 100%; height: 100%; border-radius: 50%;
   background: radial-gradient(circle, #0a1430 60%, #02060f 100%);
-  display: flex; align-items: center; justify-content: center;
 }
-.logo img { width: 246px; height: 246px; border-radius: 50%; display: block; }
+/* silver rim of the logo, drawn here because it is cut off in the source file */
+.logo .rim {
+  position: absolute; left: 50%; top: calc(50% + 6px);
+  width: 230px; height: 230px; margin: -115px 0 0 -115px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #ffffff 0%, #aeb9cf 28%, #f4f7fb 48%, #6f7e9f 72%, #dfe6f1 100%);
+  box-shadow: 0 0 0 1.5px #1b2d63, 0 4px 10px rgba(0,0,0,.6);
+}
+.logo img {
+  position: absolute; left: 50%; top: calc(50% + 6px);
+  width: 272px; height: 272px; margin: -136px 0 0 -136px;
+  display: block;
+}
 
 /* date and time box */
 .when { top: 556px; }
@@ -170,7 +182,7 @@ body { width: 1024px; height: 1536px; }
 }
 .r3 .card { width: 214px; }
 .card .photo { height: 174px; flex: none; overflow: hidden; border-radius: 12px 12px 0 0; background: #0b1b44; }
-.card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
 .card .sep { height: 2.5px; flex: none; background: linear-gradient(90deg, #b9852a, #fde89a 50%, #b9852a); }
 .card .cap {
   flex: 1;
@@ -266,7 +278,7 @@ body { width: 1024px; height: 1536px; }
   </div>
 
   <div class="block logo">
-    <div class="ring"><div class="disk"><img src="assets/logo-candle-poetry.png" alt="شمعة وشعر Candle &amp; Poetry"></div></div>
+    <div class="ring"><div class="disk"><div class="rim"></div><img src="assets/logo-candle-poetry.png" alt="شمعة وشعر Candle &amp; Poetry"></div></div>
   </div>
 
   <div class="block when">
